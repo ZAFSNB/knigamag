@@ -73,6 +73,7 @@
 | `docs: backend plan, issues and project board (#13)` | backend_plan.md, issues.md, projects_board.md |
 | `docs: project presentation (#14)` | Презентация проекта (12 слайдов) |
 | `docs: final report and ci workflow (#15)` | Итоговый отчёт, git_log.txt, .github/workflows/ci.yml |
+| `docs: align README with six required sections (#11)` | Шесть блоков README по требованиям методички |
 
 ## 6. Ограничение
 
