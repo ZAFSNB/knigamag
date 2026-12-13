@@ -1,0 +1,130 @@
+[
+  {
+    "model": "catalog.author",
+    "pk": 1,
+    "fields": {
+      "first_name": "Антон",
+      "last_name": "Меле",
+      "bio": "Автор книг по Django"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "pk": 2,
+    "fields": {
+      "first_name": "Мария",
+      "last_name": "Иванова",
+      "bio": "Белорусская писательница"
+    }
+  },
+  {
+    "model": "catalog.publisher",
+    "pk": 1,
+    "fields": {
+      "name": "Packt",
+      "address": "Birmingham",
+      "contacts": "info@packtpub.com"
+    }
+  },
+  {
+    "model": "catalog.publisher",
+    "pk": 2,
+    "fields": {
+      "name": "Мастацкая літаратура",
+      "address": "Минск",
+      "contacts": "info@masli.by"
+    }
+  },
+  {
+    "model": "catalog.topic",
+    "pk": 1,
+    "fields": {
+      "name": "Программирование",
+      "slug": "programming"
+    }
+  },
+  {
+    "model": "catalog.topic",
+    "pk": 2,
+    "fields": {
+      "name": "Художественная литература",
+      "slug": "fiction"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 1,
+    "fields": {
+      "title": "Django 5 By Example",
+      "slug": "django-5-by-example",
+      "author": 1,
+      "publisher": 1,
+      "topic": 1,
+      "description": "**Практическое** руководство по Django 5.",
+      "price": "59.90",
+      "stock": 12,
+      "rating": "4.70",
+      "status": "AV",
+      "publish": "2026-01-15T10:00:00Z",
+      "created": "2026-01-15T10:00:00Z",
+      "updated": "2026-01-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 2,
+    "fields": {
+      "title": "Новинки белорусской прозы",
+      "slug": "novinki-belorusskoj-prozy",
+      "author": 2,
+      "publisher": 2,
+      "topic": 2,
+      "description": "Сборник рассказов.",
+      "price": "24.50",
+      "stock": 5,
+      "rating": "4.30",
+      "status": "AV",
+      "publish": "2026-02-20T10:00:00Z",
+      "created": "2026-02-20T10:00:00Z",
+      "updated": "2026-02-20T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 3,
+    "fields": {
+      "title": "Проектирование интерфейсов",
+      "slug": "proektirovanie-interfejsov",
+      "author": 1,
+      "publisher": 1,
+      "topic": 1,
+      "description": "Учебное пособие.",
+      "price": "39.00",
+      "stock": 0,
+      "rating": "4.10",
+      "status": "OS",
+      "publish": "2026-03-05T10:00:00Z",
+      "created": "2026-03-05T10:00:00Z",
+      "updated": "2026-03-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 4,
+    "fields": {
+      "title": "Скоро в продаже: Django 6",
+      "slug": "skoro-v-prodazhe-django-6",
+      "author": 1,
+      "publisher": 1,
+      "topic": 1,
+      "description": "Предзаказ новинки.",
+      "price": "65.00",
+      "stock": 0,
+      "rating": "0.00",
+      "status": "PO",
+      "publish": "2026-04-01T10:00:00Z",
+      "created": "2026-04-01T10:00:00Z",
+      "updated": "2026-04-01T10:00:00Z"
+    }
+  }
+]
