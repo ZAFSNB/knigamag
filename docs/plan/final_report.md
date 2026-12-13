@@ -74,6 +74,7 @@
 | `docs: project presentation (#14)` | Презентация проекта (12 слайдов) |
 | `docs: final report and ci workflow (#15)` | Итоговый отчёт, git_log.txt, .github/workflows/ci.yml |
 | `docs: align README with six required sections (#11)` | Шесть блоков README по требованиям методички |
+| `chore: commit README owner substitution before push (#12)` | push_to_github.sh: подстановка владельца фиксируется до отправки |
 
 ## 6. Ограничение
 

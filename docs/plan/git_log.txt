@@ -1,3 +1,4 @@
+chore: commit README owner substitution before push (#12)
 docs: align README with six required sections (#11)
 docs: final report and ci workflow (#15)
 docs: project presentation (#14)

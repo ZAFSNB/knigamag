@@ -7,8 +7,11 @@ OWNER=$(gh api user --jq .login)
 REPO=knigamag
 echo "Владелец: $OWNER"
 
-# 1. Подставить имя владельца в ссылки README
+# 1. Подставить имя владельца в ссылки README и зафиксировать изменение,
+#    иначе --push отправит старую версию с <owner>
 sed -i "s/<owner>/$OWNER/g" README.md
+git add README.md
+git commit -m "docs: set repository owner in README (#11)" 2>/dev/null || true
 
 # 2. Создать удалённый репозиторий и отправить обе ветки
 git remote remove origin 2>/dev/null || true
