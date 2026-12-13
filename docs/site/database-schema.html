@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Схема базы данных — КнигаМаг</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header><div class="wrap"><h1>КнигаМаг</h1>
+<p>knigamag.by · лабораторные работы № 7–9 · БГУ, ФПМИ, 2026</p></div></header>
+<nav><div class="wrap"><a href="../index.html">Главная страница</a><a href="functional-requirements.html">Функциональные требования</a><a href="application-files.html">Диаграмма файлов приложения</a><a href="additional-specification.html">Дополнительная спецификация</a><a href="database-schema.html" class="active">Схема базы данных</a><a href="project-api.html">API-проекта</a><a href="project-presentation.html">Презентация проекта</a></div></nav>
+<main><div class="wrap">
+
+<h2>Схема базы данных</h2>
+<img src="../diagrams/08_erd.png" alt="ERD — 13 таблиц">
+<img src="../diagrams/09_ord.png" alt="ORD — отображение Django ORM">
+<h3>SQL-файл</h3>
+<p><a href="../sql/schema.sql">docs/sql/schema.sql</a> — 13 таблиц, внешние
+ключи, индексы по <code>publish</code>, <code>slug</code> и GIN-индекс
+<code>gin_trgm_ops</code> по <code>title</code>.</p>
+<h3>Основные таблицы</h3>
+<table><tr><th>Таблица</th><th>Назначение</th></tr>
+<tr><td>catalog_book, catalog_author, catalog_publisher, catalog_topic</td><td>Каталог</td></tr>
+<tr><td>catalog_review, catalog_subscription</td><td>Отзывы и подписки</td></tr>
+<tr><td>taggit_tag, taggit_taggeditem</td><td>Теги</td></tr>
+<tr><td>orders_order, orders_orderitem, cart_cart, cart_cartitem</td><td>Заказы и корзина</td></tr>
+<tr><td>favorites_favorite, users_user, users_role</td><td>Избранное и пользователи</td></tr></table>
+
+</div></main>
+<footer><div class="wrap">«КнигаМаг» — проектирование и реализация веб-приложения.
+Структура страниц аналогична wiki репозитория.</div></footer>
+</body>
+</html>

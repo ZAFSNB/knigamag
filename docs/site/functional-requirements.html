@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Функциональные требования — КнигаМаг</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header><div class="wrap"><h1>КнигаМаг</h1>
+<p>knigamag.by · лабораторные работы № 7–9 · БГУ, ФПМИ, 2026</p></div></header>
+<nav><div class="wrap"><a href="../index.html">Главная страница</a><a href="functional-requirements.html" class="active">Функциональные требования</a><a href="application-files.html">Диаграмма файлов приложения</a><a href="additional-specification.html">Дополнительная спецификация</a><a href="database-schema.html">Схема базы данных</a><a href="project-api.html">API-проекта</a><a href="project-presentation.html">Презентация проекта</a></div></nav>
+<main><div class="wrap">
+
+<h2>Функциональные требования</h2>
+<p>Основа: ЛР 1 (постановка задачи), ЛР 3 (User Stories и SRS), ЛР 6 (P1–P7).</p>
+<h3>Диаграмма Use case</h3>
+<img src="../diagrams/02_use_case.png" alt="Диаграмма вариантов использования">
+<h3>Текстовые сценарии</h3>
+<p><strong>UC-1 Поиск книги:</strong> ввод запроса, фильтры, ранжированный список,
+карточка книги; при отсутствии результатов — сообщение и похожие книги.<br>
+<strong>UC-2 Оформление и оплата заказа:</strong> корзина, адрес, оплата,
+статус «Оплачен».<br>
+<strong>UC-3 Покупка без регистрации:</strong> контакт и адрес, номер заказа.<br>
+<strong>UC-4 Предзаказ и подписка:</strong> «Скоро в продаже», уведомление
+о поступлении тиража.<br>
+<strong>UC-5 Обработка заказа:</strong> смена статусов менеджером.</p>
+<h3>Требования ФТ-1…ФТ-12</h3>
+<table><tr><th>ID</th><th>Требование</th><th>Приоритет</th></tr>
+<tr><td>ФТ-1</td><td>Поиск по названию, автору, тематике, издательству, ≤ 2 с</td><td>High</td></tr>
+<tr><td>ФТ-2</td><td>Фильтрация каталога по шести признакам</td><td>High</td></tr>
+<tr><td>ФТ-3…ФТ-5</td><td>Корзина и избранное, заказ и оплата, покупка без регистрации</td><td>High</td></tr>
+<tr><td>ФТ-6…ФТ-8</td><td>Предзаказ, подписка, обработка заказа менеджером</td><td>Medium</td></tr>
+<tr><td>ФТ-9…ФТ-10</td><td>Отзыв с пересчётом рейтинга, управление каталогом</td><td>Medium</td></tr>
+<tr><td>ФТ-11…ФТ-12</td><td>Уведомления, автоотмена неоплаченных заказов</td><td>Low</td></tr></table>
+
+</div></main>
+<footer><div class="wrap">«КнигаМаг» — проектирование и реализация веб-приложения.
+Структура страниц аналогична wiki репозитория.</div></footer>
+</body>
+</html>
