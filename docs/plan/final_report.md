@@ -1,0 +1,82 @@
+# Итоговый отчёт по лабораторным работам № 7–9
+
+**Тема:** книжный онлайн-магазин «КнигаМаг» (knigamag.by).
+**Выполнил:** Чжао Аофэй, студент группы 13, БГУ, ФПМИ, кафедра ТП.
+
+## 1. Выполнение всех заданий глав 1–3
+
+| Работа | Глава книги | Результат |
+|---|---|---|
+| ЛР 7 | Chapter 1 «Building a Blog Application» (с. 34–85) | Окружение, проект `knigamag`, приложение `catalog`, 6 моделей и миграции, административный сайт с фасетами, `PublishedManager`, представления, URL, шаблоны, статика |
+| ЛР 8 | Chapter 2 «Enhancing Your Blog and Adding Social Features» (с. 88–137) | `get_absolute_url`, ЧПУ «дата + слаг», пагинация и обработка её ошибок, CBV, формы, письма и `.env`, модель `Review` и `ReviewForm`, пересчёт рейтинга |
+| ЛР 9 | Chapter 3 «Extending Your Blog Application» (с. 138–196) | `django-taggit`, похожие книги, пользовательские теги/фильтры, sitemap, RSS, Docker + PostgreSQL, перенос данных, полнотекстовый поиск с весами/ранжированием/триграммами |
+
+Все задания глав адаптированы на тему «КнигаМаг»; подробное соответствие
+приведено в разделе «Единая тема проекта» (`Лабораторная_работа_7-9_Тема_КнигаМаг_Адаптация.docx`).
+
+## 2. Документация проекта (п. 2.2–2.5 задания ЛР 9)
+
+1. **ТЗ** (`docs/TZ.md`) на основе отчёта ЛР 1: постановка задачи, стратегия
+   дизайна, бизнес-процессы и Use case, деятельность, классы и объекты,
+   компоненты, развёртывание, ERD и ORD; 9 диаграмм в `docs/diagrams/`.
+2. **Структура репозитория**, ветки `production` и `development`, правила
+   работы с ветками (`docs/plan/branching.md`, `CONTRIBUTING.md`); разработка
+   ведётся только через Git.
+3. **GitHub Projects**: доска с колонками To do / In progress / To check /
+   Done, 15 issues с чеклистами (`docs/plan/projects_board.md`, `issues.md`).
+4. **План работ по бэкенду** на основе ТЗ с распределением задач
+   (`docs/plan/backend_plan.md`).
+5. **README, wiki и GitHub Pages**: README из 6 блоков, 7 страниц wiki, сайт
+   Pages с той же структурой и презентация проекта.
+
+## 3. Проверка качества
+
+| Проверка | Результат |
+|---|---|
+| `python manage.py check` | System check identified no issues |
+| `python manage.py makemigrations` / `migrate` | 0001_initial, 0002_pg_trgm применены |
+| `python manage.py loaddata books` | 10 объектов фикстуры загружены |
+| ORM и шаблонные теги | `Book.published`, `get_absolute_url`, `markdown` фильтр работают |
+| Критерии ЛР 6 | P3, P4, P5, P7 реализованы в шаблонах, формах и поиске; P1, P2 — ограничения следующих итераций |
+
+## 4. Вклад участников и распределение работ
+
+Проект выполняется индивидуально, поэтому все роли совмещены одним
+участником:
+
+| Участник | Роль | Вклад |
+|---|---|---|
+| Чжао Аофэй | Тимлид | ТЗ, диаграммы, ветки и правила, GitHub Projects, README/wiki/Pages, итоговый отчёт |
+| Чжао Аофэй | Backend-разработчик | Все задания глав 1–3, Docker/Compose, миграции, фикстуры, шаблоны |
+| Чжао Аофэй | Тестировщик | `manage.py check`, миграции, загрузка данных, проверка критериев ЛР 6, колонка To check → Done |
+
+## 5. Информация по коммитам
+
+Коммиты оформлены по Conventional Commits и ссылаются на issues; полный
+журнал формируется командой `git log --oneline --decorate --all` и сохраняется
+в `docs/plan/git_log.txt`.
+
+| Сообщение коммита | Содержание |
+|---|---|
+| `chore: init repository and branching rules (#1)` | .gitignore, .env.example, CONTRIBUTING, правила веток |
+| `docs: add TZ with 8 diagram types (#2)` | ТЗ, 9 диаграмм PlantUML/PNG, sql-файл |
+| `chore: add Docker and PostgreSQL environment (#3)` | Dockerfile, compose, requirements, manage.py, knigamag/ |
+| `feat(catalog): add models and migrations (#4)` | Модели, 0001_initial, 0002_pg_trgm, books.json |
+| `feat(admin): administration site with facets (#5)` | catalog/admin.py |
+| `feat(views): orm querysets, cbv, pagination, search (#6)` | catalog/views.py: менеджер, выборки, CBV, пагинация, письма, отзывы, поиск |
+| `feat(templates): urls, templates and style guide assets (#7)` | urls.py, шаблоны, CSS style guide ЛР 5 |
+| `feat(ch2): forms for email, review and search (#8)` | forms.py (EmailBookForm, ReviewForm, SearchForm) |
+| `feat(ch3): sitemap and rss feed (#9)` | sitemaps.py, feeds.py |
+| `feat(ch3): custom template tags and filters (#10)` | templatetags/catalog_tags.py |
+| `docs: readme and seven wiki pages (#11)` | README (6 блоков), docs/wiki/ (7 страниц) |
+| `docs: github pages site and publish script (#12)` | docs/index.html, docs/site/, _config.yml, push_to_github.sh |
+| `docs: backend plan, issues and project board (#13)` | backend_plan.md, issues.md, projects_board.md |
+| `docs: project presentation (#14)` | Презентация проекта (12 слайдов) |
+| `docs: final report and ci workflow (#15)` | Итоговый отчёт, git_log.txt, .github/workflows/ci.yml |
+
+## 6. Ограничение
+
+Создание удалённого репозитория, Project и включение GitHub Pages требуют
+авторизации `gh`; локальная часть выполнена полностью, а сценарий развёртывания
+на GitHub подготовлен в `scripts/push_to_github.sh` и запускается после
+`gh auth login`.
