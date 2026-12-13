@@ -78,6 +78,7 @@
 | `chore: automate project board setup via GraphQL (#13)` | To check, link, item-add/Status=Done, закрытие issues полностью в скрипте |
 | `docs: set repository owner in README (#11)` | Создан запуском push_to_github.sh: `<owner>` → ZAFSNB |
 | `chore: make publish script idempotent (#13)` | Повторный запуск не дублирует issues, git_log.txt выровнен с историей |
+| `docs: add wiki publishing script (#12)` | scripts/push_wiki.sh: публикация 7 страниц wiki после создания первой |
 
 ## 6. Ограничение
 
@@ -90,3 +91,8 @@
 все issues, переносит их в `Done` и закрывает. Ручных действий в интерфейсе
 GitHub не требуется. Сценарий идемпотентен: при повторном запуске существующие
 issues, Project и вариант `To check` не дублируются.
+
+Исключение — GitHub Wiki: GitHub создаёт репозиторий `<repo>.wiki.git` только
+после первого создания страницы в интерфейсе (API для wiki отсутствует). После
+одного нажатия «Create the first page» сценарий `scripts/push_wiki.sh`
+публикует все 7 страниц из `docs/wiki/` одной командой.

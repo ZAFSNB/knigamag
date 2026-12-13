@@ -1,3 +1,4 @@
+docs: add wiki publishing script (#12)
 chore: make publish script idempotent (#13)
 chore: automate project board setup via GraphQL (#13)
 docs: set repository owner in README (#11)
