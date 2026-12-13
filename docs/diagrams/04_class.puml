@@ -1,0 +1,76 @@
+@startuml
+title Диаграмма классов «КнигаМаг» (ЛР3, Django ORM)
+class Book {
+  +title: CharField
+  +slug: SlugField
+  +price: DecimalField
+  +stock: PositiveIntegerField
+  +rating: DecimalField
+  +publish: DateTimeField
+  +status: Status
+  +get_absolute_url()
+  +cover_alt()
+}
+class PublishedManager {
+  +get_queryset()
+  +available()
+}
+class Author {
+  +first_name
+  +last_name
+  +bio
+}
+class Publisher {
+  +name
+  +address
+  +contacts
+}
+class Topic {
+  +name
+  +slug
+}
+class Review {
+  +name
+  +email
+  +body
+  +rating
+  +active
+}
+class Subscription {
+  +email
+  +created
+}
+class BookListView {
+  +get_queryset()
+  +get_context_data()
+}
+class BookDetailView {
+  +get_object()
+  +get_context_data()
+}
+class ReviewForm
+class EmailBookForm
+class SearchForm
+class BookSitemap
+class LatestBooksFeed
+class CatalogTags {
+  +total_books()
+  +show_latest_reviews()
+  +markdown_filter()
+}
+Book "*" --> "1" Author
+Book "*" --> "1" Publisher
+Book "*" --> "1" Topic
+Book "1" --> "*" Review
+Book "1" --> "*" Subscription
+Publisher "1" --> "*" Subscription
+Book ..> PublishedManager : objects/published
+BookListView ..> Book
+BookDetailView ..> Book
+BookDetailView ..> ReviewForm
+BookDetailView ..> EmailBookForm
+BookDetailView ..> CatalogTags
+SearchForm ..> Book
+BookSitemap ..> Book
+LatestBooksFeed ..> Book
+@enduml

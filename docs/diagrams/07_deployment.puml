@@ -1,0 +1,18 @@
+@startuml
+title Диаграмма развёртывания (ЛР3 НФТ-5, глава 3 Installing Docker)
+node "Хост разработчика / сервер" {
+  node "Docker" {
+    [Контейнер web\nPython 3.13 + Django 5.2] as Web
+    [Контейнер db\nPostgreSQL 16 + pg_trgm] as Pg
+    [Том pgdata] as Vol
+  }
+  [Браузер Chrome / Edge / Safari] as Browser
+}
+cloud "SMTP-сервер" as SMTP
+cloud "Платёжный шлюз" as Pay
+Browser --> Web : HTTP :8000
+Web --> Pg : psycopg :5432
+Pg --> Vol : /var/lib/postgresql/data
+Web --> SMTP : e-mail
+Web --> Pay : HTTPS (ЛР3 ФТ-4)
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+title ORD — объектно-реляционное отображение Django (ЛР3, рисунок 23)
+class "Book (Python)" as B {
+  title: CharField
+  slug: SlugField
+  author: ForeignKey
+  publish: DateTimeField
+  tags: TaggableManager
+}
+class "Review (Python)" as R {
+  body: TextField
+  rating: PositiveSmallIntegerField
+}
+entity "catalog_book" as TB {
+  id bigint PK
+  title varchar(250)
+  slug varchar(250)
+  author_id bigint FK
+  publisher_id bigint FK
+  topic_id bigint FK
+  publish timestamp
+  status varchar(2)
+}
+entity "catalog_review" as TR {
+  id bigint PK
+  book_id bigint FK
+  body text
+  rating smallint
+}
+entity "taggit_taggeditem" as TT {
+  id PK
+  tag_id FK
+  object_id FK
+}
+B ..> TB : makemigrations / migrate
+R ..> TR : ModelForm → INSERT
+B ..> TT : TaggableManager
+@enduml

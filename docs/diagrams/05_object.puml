@@ -1,0 +1,34 @@
+@startuml
+title Диаграмма объектов: экземпляр каталога (ЛР3, ORD)
+object "book1 : Book" as b1 {
+  title = "Django 5 By Example"
+  slug = "django-5-by-example"
+  price = 59.90
+  stock = 12
+  status = "AV"
+  publish = 2026-01-15
+}
+object "author1 : Author" as a1 {
+  first_name = "Антон"
+  last_name = "Меле"
+}
+object "publisher1 : Publisher" as p1 {
+  name = "Packt"
+}
+object "topic1 : Topic" as t1 {
+  name = "Программирование"
+}
+object "review1 : Review" as r1 {
+  name = "Мария"
+  rating = 5
+  active = true
+}
+object "tag1 : Tag" as g1 {
+  name = "Django"
+}
+b1 --> a1 : author_id
+b1 --> p1 : publisher_id
+b1 --> t1 : topic_id
+r1 --> b1 : book_id
+g1 --> b1 : TaggableManager
+@enduml

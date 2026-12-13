@@ -1,0 +1,34 @@
+@startuml
+left to right direction
+actor "Гость" as Guest
+actor "Покупатель" as Buyer
+actor "Менеджер" as Manager
+actor "Администратор" as Admin
+rectangle «КнигаМаг» {
+  (UC-1 Поиск и выбор книги) as UC1
+  (UC-2 Оформление и оплата заказа) as UC2
+  (UC-3 Покупка без регистрации) as UC3
+  (UC-4 Предзаказ и подписка) as UC4
+  (UC-5 Обработка заказа) as UC5
+  (US-6 Избранное) as UC6
+  (US-7 Отзыв и оценка) as UC7
+  (US-8 Статус заказа) as UC8
+  (US-9 Управление каталогом) as UC9
+  (US-10 Уведомления) as UC10
+  (Поиск PostgreSQL full-text) as FT
+}
+Guest --> UC1
+Guest --> UC3
+Buyer --> UC1
+Buyer --> UC2
+Buyer --> UC4
+Buyer --> UC6
+Buyer --> UC7
+Buyer --> UC8
+Manager --> UC5
+Admin --> UC9
+UC1 ..> FT : <<include>>
+UC2 ..> UC10 : <<extend>>
+UC4 ..> UC10 : <<extend>>
+UC7 ..> UC2 : <<после доставки>>
+@enduml

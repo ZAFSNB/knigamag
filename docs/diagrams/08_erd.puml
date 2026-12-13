@@ -1,0 +1,100 @@
+@startuml
+title ERD — схема базы данных «КнигаМаг» (ЛР3, 13 таблиц; ЛР9 п. 2.1)
+hide circle
+skinparam linetype ortho
+entity "users_user" as users {
+  * id : bigint <<PK>>
+  * username : varchar
+  * password : varchar (hash)
+  * email : varchar
+  * role_id : bigint <<FK>>
+}
+entity "users_role" as role {
+  *id : bigint <<PK>>
+  *name : varchar
+}
+entity "catalog_author" as author {
+  *id <<PK>>
+  *first_name
+  *last_name bio
+}
+entity "catalog_publisher" as pub {
+  *id <<PK>>
+  *name
+  *address contacts
+}
+entity "catalog_topic" as topic {
+  *id <<PK>>
+  *name
+  *slug
+}
+entity "catalog_book" as book {
+  * id <<PK>>
+  * title
+  * slug
+  * author_id <<FK>>
+  * publisher_id <<FK>>
+  * topic_id <<FK>>
+  description, cover, price, stock, rating
+  publish, created, updated, status
+}
+entity "taggit_tag" as tag {
+  *id <<PK>>
+  *name
+  *slug
+}
+entity "taggit_taggeditem" as ti {
+  *id <<PK>>
+  *tag_id <<FK>>
+  *object_id <<FK>>
+  *content_type_id <<FK>>
+}
+entity "catalog_review" as review {
+  *id <<PK>>
+  *book_id <<FK>> name, email, body, rating, created, active
+}
+entity "orders_order" as ord {
+  *id <<PK>>
+  *user_id <<FK>> number, date, total, status
+}
+entity "orders_orderitem" as oi {
+  *id <<PK>>
+  *order_id <<FK>>
+  *book_id <<FK>> quantity, price
+}
+entity "cart_cart" as cart {
+  *id <<PK>>
+  *user_id <<FK>>
+}
+entity "cart_cartitem" as ci {
+  *id <<PK>>
+  *cart_id <<FK>>
+  *book_id <<FK>> quantity
+}
+entity "favorites_favorite" as fav {
+  *id <<PK>>
+  *user_id <<FK>>
+  *book_id <<FK>>
+}
+entity "catalog_subscription" as sub {
+  *id <<PK>> email,
+  *publisher_id <<FK>>, book_id <<FK>>, created
+}
+role ||--o{ users
+author ||--o{ book
+pub ||--o{ book
+topic ||--o{ book
+book ||--o{ review
+book ||--o{ oi
+book ||--o{ ci
+book ||--o{ fav
+book ||--o{ ti
+tag ||--o{ ti
+users ||--o{ ord
+ord ||--o{ oi
+users ||--o{ cart
+cart ||--o{ ci
+users ||--o{ fav
+pub ||--o{ sub
+book ||--o{ sub
+@enduml
