@@ -43,7 +43,13 @@ TITLES=(
 "docs: README, wiki, GitHub Pages, презентация"
 "test: проверка качества и итоговый отчёт"
 )
+# повторный запуск сценария не должен дублировать уже созданные issues
+EXISTING=$(gh issue list --repo "$OWNER/$REPO" --state all --limit 100 \
+  --json title --jq '.[].title')
 for t in "${TITLES[@]}"; do
+  if echo "$EXISTING" | grep -Fxq "$t"; then
+    continue
+  fi
   gh issue create --repo "$OWNER/$REPO" --title "$t" \
     --body "См. docs/plan/backend_plan.md и docs/plan/issues.md (issue с чеклистом)." \
     || echo "Предупреждение: issue не создан: $t" >&2

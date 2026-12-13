@@ -76,6 +76,8 @@
 | `docs: align README with six required sections (#11)` | Шесть блоков README по требованиям методички |
 | `chore: commit README owner substitution before push (#12)` | push_to_github.sh: подстановка владельца фиксируется до отправки |
 | `chore: automate project board setup via GraphQL (#13)` | To check, link, item-add/Status=Done, закрытие issues полностью в скрипте |
+| `docs: set repository owner in README (#11)` | Создан запуском push_to_github.sh: `<owner>` → ZAFSNB |
+| `chore: make publish script idempotent (#13)` | Повторный запуск не дублирует issues, git_log.txt выровнен с историей |
 
 ## 6. Ограничение
 
@@ -86,4 +88,5 @@
 доску: добавляет вариант `To check` в поле `Status` GraphQL-мутацией
 `createProjectV2FieldOption`, связывает Project с репозиторием, добавляет
 все issues, переносит их в `Done` и закрывает. Ручных действий в интерфейсе
-GitHub не требуется.
+GitHub не требуется. Сценарий идемпотентен: при повторном запуске существующие
+issues, Project и вариант `To check` не дублируются.
