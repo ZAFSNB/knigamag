@@ -75,10 +75,15 @@
 | `docs: final report and ci workflow (#15)` | Итоговый отчёт, git_log.txt, .github/workflows/ci.yml |
 | `docs: align README with six required sections (#11)` | Шесть блоков README по требованиям методички |
 | `chore: commit README owner substitution before push (#12)` | push_to_github.sh: подстановка владельца фиксируется до отправки |
+| `chore: automate project board setup via GraphQL (#13)` | To check, link, item-add/Status=Done, закрытие issues полностью в скрипте |
 
 ## 6. Ограничение
 
-Создание удалённого репозитория, Project и включение GitHub Pages требуют
-авторизации `gh`; локальная часть выполнена полностью, а сценарий развёртывания
-на GitHub подготовлен в `scripts/push_to_github.sh` и запускается после
-`gh auth login`.
+Единственное действие, требующее участия пользователя, — авторизация
+`gh auth login --scopes project` (браузер / токен): создание удалённого
+репозитория, Project, issues и Pages выполняется через внешний аккаунт.
+После авторизации сценарий `scripts/push_to_github.sh` полностью настраивает
+доску: добавляет вариант `To check` в поле `Status` GraphQL-мутацией
+`createProjectV2FieldOption`, связывает Project с репозиторием, добавляет
+все issues, переносит их в `Done` и закрывает. Ручных действий в интерфейсе
+GitHub не требуется.
