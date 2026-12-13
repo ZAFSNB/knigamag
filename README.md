@@ -22,7 +22,7 @@
 2. Клонировать репозиторий и перейти в каталог проекта:
 
    ```bash
-   git clone https://github.com/<owner>/knigamag.git
+   git clone https://github.com/ZAFSNB/knigamag.git
    cd knigamag
    cp .env.example .env
    ```
@@ -56,8 +56,8 @@
 
 | Подмодуль | Репозиторий | Описание |
 |---|---|---|
-| Веб-приложение | https://github.com/<owner>/knigamag | Основной репозиторий: Django 5.2, приложение `catalog`, ТЗ, wiki, GitHub Pages |
-| Мобильное приложение | https://github.com/<owner>/knigamag-mobile | HTML5/CSS3-прототип из ЛР 5 (экраны S1–S7, S1b), style guide и hotspots; текущая итерация бэкенда его не затрагивает |
+| Веб-приложение | https://github.com/ZAFSNB/knigamag | Основной репозиторий: Django 5.2, приложение `catalog`, ТЗ, wiki, GitHub Pages |
+| Мобильное приложение | https://github.com/ZAFSNB/knigamag-mobile | HTML5/CSS3-прототип из ЛР 5 (экраны S1–S7, S1b), style guide и hotspots; текущая итерация бэкенда его не затрагивает |
 
 ## Usage
 
