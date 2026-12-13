@@ -1,0 +1,45 @@
+/* ЛР5: цветовые токены и типографика style guide; ЛР6 P3: цели касания >= 44x44 pt */
+:root {
+  --color-primary: #1d4ed8;
+  --color-accent:  #b45309;
+  --color-bg:      #ffffff;
+  --color-surface: #f5f7fb;
+  --color-text:    #1a1a1a;
+  --color-muted:   #4b5563;
+  --radius: 8px;
+  --space: 8px;
+  --tap: 44px;
+  --font-base: "Times New Roman", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-base); color: var(--color-text);
+       background: var(--color-bg); line-height: 1.5; }
+.site-header { display: flex; flex-wrap: wrap; gap: var(--space); align-items: center;
+               padding: 16px 24px; background: var(--color-surface); border-bottom: 1px solid #dbe1ec; }
+.brand { font-size: 1.5rem; font-weight: 700; color: var(--color-primary); text-decoration: none; }
+.site-header nav { display: flex; gap: var(--space); flex-wrap: wrap; }
+.site-header nav a, .button, button { min-height: var(--tap); display: inline-flex;
+       align-items: center; padding: 8px 14px; border-radius: var(--radius);
+       background: var(--color-primary); color: #fff; text-decoration: none; border: 0;
+       cursor: pointer; font-family: var(--font-base); font-size: 1rem; }
+.quick-search { margin-left: auto; display: flex; gap: var(--space); }
+input, select, textarea { min-height: var(--tap); padding: 8px; border: 1px solid #c8d0de;
+       border-radius: var(--radius); font-family: var(--font-base); font-size: 1rem; }
+.content { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.sidebar { max-width: 1100px; margin: 0 auto; padding: 0 24px 24px; }
+.site-footer { padding: 16px 24px; background: var(--color-surface);
+       color: var(--color-muted); font-size: .9rem; }
+.book-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+       list-style: none; padding: 0; }
+.book-card { background: var(--color-surface); border-radius: var(--radius); padding: 16px; }
+.book-card img { max-width: 100%; height: auto; }
+.meta, .price, .status, .hint { color: var(--color-muted); }
+.price { font-weight: 700; color: var(--color-accent); }
+.chip { display: inline-flex; align-items: center; min-height: var(--tap);
+       margin: 4px; padding: 8px 12px; background: #e7edfa; border-radius: 999px; }
+.status-AV { color: #15803d; } .status-OS, .status-PO { color: var(--color-accent); }
+.pagination { display: flex; gap: 16px; align-items: center; margin-top: 24px; }
+.review { border-top: 1px solid #dbe1ec; padding: 12px 0; }
+@media (max-width: 900px) { .book-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .book-grid { grid-template-columns: 1fr; }
+       .site-header { flex-direction: column; } .quick-search { margin: 0; width: 100%; } }

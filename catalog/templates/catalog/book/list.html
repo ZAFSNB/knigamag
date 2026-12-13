@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Каталог книг{% endblock %}
+{% block content %}
+<h1>{% if tag %}Книги с тегом «{{ tag.name }}»{% else %}Каталог книг{% endif %}</h1>
+<form class="filters" method="get" aria-label="Фильтры каталога">
+  <label for="topic">Тематика</label>
+  <select id="topic" name="topic">
+    <option value="">Все</option>
+    {% for t in topics %}<option value="{{ t.slug }}">{{ t.name }}</option>{% endfor %}
+  </select>
+  <label for="sort">Сортировка</label>
+  <select id="sort" name="sort">
+    <option value="-publish">Сначала новые</option>
+    <option value="price">Сначала дешёвые</option>
+    <option value="-rating">По рейтингу</option>
+  </select>
+  <button type="submit">Применить</button>
+</form>
+<ul class="book-grid">
+  {% for book in books %}
+  <li class="book-card">
+    {% if book.cover %}<img src="{{ book.cover.url }}" alt="{{ book.cover_alt }}">{% endif %}
+    <h2><a href="{{ book.get_absolute_url }}">{{ book.title }}</a></h2>
+    <p class="meta">{{ book.author }} · {{ book.publisher }} · {{ book.topic }}</p>
+    <p class="price">{{ book.price }} BYN</p>
+    <p class="status status-{{ book.status }}">{{ book.get_status_display }}</p>
+    {% if book.tags.all %}<p class="tags">{% for tg in book.tags.all %}<span class="chip">{{ tg.name }}</span>{% endfor %}</p>{% endif %}
+  </li>
+  {% empty %}<li>Книги не найдены.</li>{% endfor %}
+</ul>
+{% include "pagination.html" %}
+{% endblock %}

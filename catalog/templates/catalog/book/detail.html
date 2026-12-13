@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load catalog_tags %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<article class="book-detail">
+  <h1>{{ book.title }}</h1>
+  {% if book.cover %}<img src="{{ book.cover.url }}" alt="{{ book.cover_alt }}">{% endif %}
+  <p class="meta">{{ book.author }} · {{ book.publisher }} · {{ book.topic }}</p>
+  <p class="price">{{ book.price }} BYN · ★ {{ book.rating }}</p>
+  <p class="status status-{{ book.status }}">{{ book.get_status_display }}</p>
+  <div class="description">{{ book.description|markdown }}</div>
+  <p class="chips">
+    {% for tg in book.tags.all %}<span class="chip">{{ tg.name }}</span>{% endfor %}
+  </p>
+  <p><a class="button" href="{% url 'catalog:recommend_book' book.id %}">Рекомендовать книгу</a></p>
+  {% if book.status == "OS" or book.status == "PO" %}
+  <form method="post" action="{% url 'catalog:subscribe' %}" class="subscribe">
+    {% csrf_token %}
+    <label for="sub-email">Сообщить о поступлении</label>
+    <input id="sub-email" type="email" name="email" required>
+    <input type="hidden" name="book" value="{{ book.id }}">
+    <button type="submit">Подписаться</button>
+  </form>
+  {% endif %}
+</article>
+
+<section class="similar">
+  <h2>Похожие книги</h2>
+  <ul>{% for sb in similar_books %}<li><a href="{{ sb.get_absolute_url }}">{{ sb.title }}</a></li>
+      {% empty %}<li>Похожих книг пока нет.</li>{% endfor %}</ul>
+  {% get_most_commented_books 4 as popular %}
+  <h2>Самые обсуждаемые</h2>
+  <ul>{% for pb in popular %}<li><a href="{{ pb.get_absolute_url }}">{{ pb.title }}</a></li>{% endfor %}</ul>
+</section>
+
+<section class="reviews">
+  <h2>Отзывы ({{ reviews|length }})</h2>
+  {% for review in reviews %}
+  <article class="review">
+    <p><strong>{{ review.name }}</strong> · ★ {{ review.rating }} · {{ review.created|date:"d.m.Y" }}</p>
+    <p>{{ review.body }}</p>
+  </article>
+  {% empty %}<p>Отзывов пока нет.</p>{% endfor %}
+  <h3>Оставить отзыв</h3>
+  <form method="post" action="{% url 'catalog:review_create' book.id %}">
+    {% csrf_token %}
+    {{ review_form.as_p }}
+    <button type="submit">Отправить</button>
+  </form>
+</section>
+{% endblock %}

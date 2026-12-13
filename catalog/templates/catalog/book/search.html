@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Поиск книг{% endblock %}
+{% block content %}
+<h1>Поиск по каталогу</h1>
+<form method="get" action="{% url 'catalog:book_search' %}" role="search">
+  {{ form.as_p }}
+  <p id="search-hint" class="hint">Введите не менее 2 символов</p>
+  <button type="submit">Искать</button>
+</form>
+{% if hint %}<p class="hint" role="status">{{ hint }}</p>{% endif %}
+{% if query and query|length >= 2 %}
+<h2>Результаты по запросу «{{ query }}»</h2>
+<ul class="book-grid">
+  {% for book in results %}
+  <li class="book-card"><h3><a href="{{ book.get_absolute_url }}">{{ book.title }}</a></h3>
+  <p class="meta">{{ book.author }} · {{ book.publisher }}</p></li>
+  {% empty %}<li>Ничего не найдено. Проверьте написание названия.</li>{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

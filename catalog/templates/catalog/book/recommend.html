@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Рекомендовать «{{ book.title }}»{% endblock %}
+{% block content %}
+<h1>Рекомендовать книгу «{{ book.title }}»</h1>
+{% if sent %}<p class="success">Письмо отправлено.</p>{% else %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Отправить</button></form>
+{% endif %}
+{% endblock %}

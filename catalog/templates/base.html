@@ -1,0 +1,35 @@
+{% load static catalog_tags %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}КнигаМаг{% endblock %} — книжный онлайн-магазин</title>
+  <link rel="stylesheet" href="{% static 'catalog/css/site.css' %}">
+  <link rel="alternate" type="application/rss+xml" title="Новинки" href="/feed/">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{% url 'catalog:book_list' %}">КнигаМаг</a>
+  <nav aria-label="Основная навигация">
+    <a href="{% url 'catalog:book_list' %}">Каталог</a>
+    <a href="{% url 'catalog:book_search' %}">Поиск</a>
+    <a href="/feed/">Новинки</a>
+    <a href="/admin/">Администрирование</a>
+  </nav>
+  <form class="quick-search" action="{% url 'catalog:book_search' %}" method="get" role="search">
+    <input type="search" name="query" aria-label="Поиск книги" placeholder="Найти книгу">
+    <button type="submit">Найти</button>
+  </form>
+</header>
+<main class="content">
+  {% block content %}{% endblock %}
+</main>
+<aside class="sidebar">
+  <p>Книг в каталоге: {% total_books %}. Тематик: {% total_topics %}.</p>
+  {% show_latest_reviews 4 %}
+</aside>
+<footer class="site-footer">
+  <p>«КнигаМаг» (knigamag.by) — лабораторные работы № 7–9, БГУ, ФПМИ, 2026.</p>
+</footer>
+</body>
+</html>

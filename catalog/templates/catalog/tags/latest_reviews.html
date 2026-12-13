@@ -1,0 +1,6 @@
+<section class="widget">
+  <h2>Последние отзывы</h2>
+  <ul>{% for r in latest_reviews %}
+    <li><a href="{{ r.book.get_absolute_url }}">{{ r.book.title }}</a> — ★ {{ r.rating }}</li>
+  {% empty %}<li>Отзывов пока нет.</li>{% endfor %}</ul>
+</section>
