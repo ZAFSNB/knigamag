@@ -80,6 +80,7 @@
 | `chore: make publish script idempotent (#13)` | Повторный запуск не дублирует issues, git_log.txt выровнен с историей |
 | `docs: add wiki publishing script (#12)` | scripts/push_wiki.sh: публикация 7 страниц wiki после создания первой |
 | `fix: use updateProjectV2Field for project board (#13)` | scripts/setup_project_board.py: корректная мутация, 4 колонки, 15 issues в Done |
+| `fix: add Pillow to requirements for ImageField (#3)` | Docker-сборка: `ImageField` требует Pillow; `docker compose up --build` и smoke-тесты пройдены |
 
 ## 6. Ограничение
 
@@ -98,3 +99,26 @@ issues, Project и вариант `To check` не дублируются.
 после первого создания страницы в интерфейсе (API для wiki отсутствует). После
 одного нажатия «Create the first page» сценарий `scripts/push_wiki.sh`
 публикует все 7 страниц из `docs/wiki/` одной командой.
+
+## 7. Проверка в Docker (фактический запуск)
+
+Контейнеры подняты командой `docker compose up -d --build` на Docker Desktop
+4.102.0 (Docker Engine 29.10.1, Compose v5.8.1, бэкенд WSL 2). До сборки
+выявлена и устранена ошибка: `catalog.Book.cover` — `ImageField`, для которого
+в `requirements.txt` не хватало `Pillow`; после добавления зависимости
+`manage.py check` проходит без замечаний.
+
+| Проверка | Результат |
+|---|---|
+| `docker compose ps` | `db` — `healthy` (postgres:16), `web` — `Up`, порт 8000 |
+| Миграции | Применены все, включая `catalog.0002_pg_trgm`; расширение `pg_trgm` активно |
+| Фикстура | `Installed 10 object(s)`; в базе 4 книги, из них 2 со статусом `AV` |
+| `GET /` | 200, «Каталог книг» |
+| `GET /2026/01/15/django-5-by-example/` | 200, ЧПУ-адрес книги |
+| `GET /search/?query=Django` | 200, найдена «Django 5 By Example» (PostgreSQL FTS) |
+| `GET /sitemap.xml` | 200 |
+| `GET /feed/` | 200, RSS «КнигаМаг — новинки и поступления» |
+| `GET /admin/login/` | 200 |
+
+Книги со статусами `OS` и `PO` намеренно не открываются напрямую:
+`Book.published` фильтрует только `AV` (демонстрация статусов из ЛР1).
