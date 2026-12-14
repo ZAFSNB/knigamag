@@ -79,6 +79,7 @@
 | `docs: set repository owner in README (#11)` | Создан запуском push_to_github.sh: `<owner>` → ZAFSNB |
 | `chore: make publish script idempotent (#13)` | Повторный запуск не дублирует issues, git_log.txt выровнен с историей |
 | `docs: add wiki publishing script (#12)` | scripts/push_wiki.sh: публикация 7 страниц wiki после создания первой |
+| `fix: use updateProjectV2Field for project board (#13)` | scripts/setup_project_board.py: корректная мутация, 4 колонки, 15 issues в Done |
 
 ## 6. Ограничение
 
@@ -87,9 +88,10 @@
 репозитория, Project, issues и Pages выполняется через внешний аккаунт.
 После авторизации сценарий `scripts/push_to_github.sh` полностью настраивает
 доску: добавляет вариант `To check` в поле `Status` GraphQL-мутацией
-`createProjectV2FieldOption`, связывает Project с репозиторием, добавляет
-все issues, переносит их в `Done` и закрывает. Ручных действий в интерфейсе
-GitHub не требуется. Сценарий идемпотентен: при повторном запуске существующие
+`updateProjectV2Field` (существующие варианты передаются со своими id),
+связывает Project с репозиторием, добавляет все issues, переносит их
+в `Done` и закрывает. Логика вынесена в `scripts/setup_project_board.py`.
+Ручных действий в интерфейсе GitHub не требуется. Сценарий идемпотентен: при повторном запуске существующие
 issues, Project и вариант `To check` не дублируются.
 
 Исключение — GitHub Wiki: GitHub создаёт репозиторий `<repo>.wiki.git` только

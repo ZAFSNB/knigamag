@@ -9,8 +9,9 @@
 2. На основе каждой задачи [плана работ](backend_plan.md) создан тикет
    (issue #1…#15, см. [issues.md](issues.md)).
 3. Тимлид (Чжао Аофэй) создаёт Project в основном репозитории.
-4. К автоматически созданным вариантам `To do`, `In progress`, `Done`
-   поля `Status` добавлен вариант `To check`.
+4. Стандартные варианты `Todo` / `In Progress` переименованы в `To do` /
+   `In progress` и добавлен вариант `To check` (мутация
+   `updateProjectV2Field`, см. ниже).
 5. Задачи добавляются на доску; описание содержит чеклист. Готовая задача
    перемещается в `To check` и передаётся участнику, отвечающему за
    тестирование; после прохождения тестов — в `Done`, issue закрывается.
@@ -36,24 +37,29 @@
 OWNER=$(gh api user --jq .login)
 PNUM=$(gh project list --owner "$OWNER" --format json \
   --jq '.projects[] | select(.title=="КнигаМаг — ЛР7-9") | .number')
-# id проекта и поля Status — через gh api graphql (user.projectV2)
-# новый вариант Status:
-gh api graphql -F projectId="$PROJECT_ID" -F fieldId="$FIELD_ID" \
-  -F name="To check" -F color="ORANGE" -f query='
-  mutation($projectId: ID!, $fieldId: ID!, $name: String!, $color: ProjectV2SingleSelectFieldOptionColor!) {
-    createProjectV2FieldOption(input: { projectId: $projectId, fieldId: $fieldId, name: $name, color: $color }) {
-      projectV2SingleSelectFieldOption { id name }
-    }
-  }'
-gh project link "$PNUM" --owner "$OWNER" --repo "$OWNER/knigamag"
-gh project item-add "$PNUM" --owner "$OWNER" \
-  --url "https://github.com/$OWNER/knigamag/issues/1"
-gh project item-edit "$PNUM" --owner "$OWNER" \
-  --url "https://github.com/$OWNER/knigamag/issues/1" --field Status --value Done
-gh issue close 1 --repo "$OWNER/knigamag"
+# Вся настройка доски одной командой:
+python scripts/setup_project_board.py "$OWNER" knigamag "$PNUM"
 ```
 
-`gh project field-create` создаёт только новые поля, поэтому вариант
-встроенного поля `Status` добавляется GraphQL-мутацией
-`createProjectV2FieldOption`. Полный сценарий с перебором всех issues:
-[scripts/push_to_github.sh](../../scripts/push_to_github.sh).
+Скрипт получает id проекта и поля `Status` запросом
+`user(login:).projectV2(number:)`, затем вызывает мутацию
+`updateProjectV2Field` с **полным** набором `singleSelectOptions`:
+
+```graphql
+mutation($input: UpdateProjectV2FieldInput!) {
+  updateProjectV2Field(input: $input) {
+    projectV2Field { ... on ProjectV2SingleSelectField { id options { id name } } }
+  }
+}
+```
+
+Существующие варианты передаются со своими `id`, `name`, `color` и
+`description`, новый `To check` — без `id`; это важно, так как мутация
+замещает весь список, а не добавляет один вариант. Передача `id` с новым
+`name` переименовывает вариант, не теряя уже назначенные карточки. Далее скрипт связывает
+Project с репозиторием (`linkProjectV2ToRepository`), добавляет issues
+(`addProjectV2ItemById`), ставит `Status = Done`
+(`updateProjectV2ItemFieldValue`) и закрывает issues через REST API.
+Мутации `createProjectV2FieldOption` в схеме GitHub GraphQL нет — её
+использование приводит к ошибке `Field ... doesn't exist on type 'Mutation'`.
+Полный сценарий: [scripts/push_to_github.sh](../../scripts/push_to_github.sh).

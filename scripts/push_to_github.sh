@@ -56,8 +56,10 @@ for t in "${TITLES[@]}"; do
 done
 
 # 4. Project: колонка To check, связь с репозиторием, тикеты и статус Done.
-#    gh project field-create умеет только создавать поля, поэтому новый
-#    вариант встроенного поля Status добавляется через GraphQL API.
+#    В схеме GitHub GraphQL НЕТ createProjectV2FieldOption: вариант встроенного
+#    поля Status добавляется мутацией updateProjectV2Field, которая замещает
+#    весь набор вариантов (существующие передаются со своими id).
+#    Логика вынесена в scripts/setup_project_board.py.
 PNUM=$(gh project list --owner "$OWNER" --format json --limit 100 \
   --jq ".projects[] | select(.title==\"$TITLE\") | .number" | head -1)
 if [ -z "$PNUM" ]; then
@@ -66,47 +68,8 @@ if [ -z "$PNUM" ]; then
     --jq ".projects[] | select(.title==\"$TITLE\") | .number" | head -1)
 fi
 echo "Project №$PNUM"
-
-Q_PROJECT='
-query($login: String!, $number: Int!) {
-  user(login: $login) {
-    projectV2(number: $number) {
-      id
-      fields(first: 20) {
-        nodes { ... on ProjectV2SingleSelectField { id name options { id name } } }
-      }
-    }
-  }
-}'
-PROJECT_ID=$(gh api graphql -F login="$OWNER" -F number="$PNUM" -f query="$Q_PROJECT" \
-  --jq '.data.user.projectV2.id')
-FIELD_ID=$(gh api graphql -F login="$OWNER" -F number="$PNUM" -f query="$Q_PROJECT" \
-  --jq '.data.user.projectV2.fields.nodes[] | select(.name=="Status") | .id')
-HAS_CHECK=$(gh api graphql -F login="$OWNER" -F number="$PNUM" -f query="$Q_PROJECT" \
-  --jq '[.data.user.projectV2.fields.nodes[] | select(.name=="Status") | .options[] | select(.name=="To check")] | length')
-if [ "$HAS_CHECK" = "0" ]; then
-  gh api graphql -F projectId="$PROJECT_ID" -F fieldId="$FIELD_ID" \
-    -F name="To check" -F color="ORANGE" -f query='
-    mutation($projectId: ID!, $fieldId: ID!, $name: String!, $color: ProjectV2SingleSelectFieldOptionColor!) {
-      createProjectV2FieldOption(input: {
-        projectId: $projectId, fieldId: $fieldId, name: $name, color: $color
-      }) { projectV2SingleSelectFieldOption { id name } }
-    }' --jq '.data.createProjectV2FieldOption.projectV2SingleSelectFieldOption.name'
-fi
-
-gh project link "$PNUM" --owner "$OWNER" --repo "$OWNER/$REPO" 2>/dev/null || true
-
-# Номера берём из реального списка, а не из предположения 1..15
-ISSUES=$(gh issue list --repo "$OWNER/$REPO" --state all --limit 100 \
-  --json number --jq '.[].number')
-for n in $ISSUES; do
-  URL="https://github.com/$OWNER/$REPO/issues/$n"
-  gh project item-add "$PNUM" --owner "$OWNER" --url "$URL" >/dev/null 2>&1 || true
-  gh project item-edit "$PNUM" --owner "$OWNER" --url "$URL" \
-    --field Status --value "Done" >/dev/null 2>&1 || true
-  gh issue close "$n" --repo "$OWNER/$REPO" >/dev/null 2>&1 || true
-done
-echo "Тикетов добавлено на доску и закрыто: $(echo "$ISSUES" | wc -w)"
+if command -v python >/dev/null 2>&1; then PY=python; else PY=python3; fi
+"$PY" scripts/setup_project_board.py "$OWNER" "$REPO" "$PNUM"
 
 # 5. Включить GitHub Pages из каталога /docs ветки production
 gh api -X POST "repos/$OWNER/$REPO/pages" \
