@@ -1,14 +1,14 @@
 # Схема базы данных
 
-![ERD](../diagrams/08_erd.png)
+![ERD](https://raw.githubusercontent.com/ZAFSNB/knigamag/production/docs/diagrams/08_erd.png)
 
 *ERD — 13 таблиц «КнигаМаг» (ЛР 3, рисунок 22)*
 
-![ORD](../diagrams/09_ord.png)
+![ORD](https://raw.githubusercontent.com/ZAFSNB/knigamag/production/docs/diagrams/09_ord.png)
 
 *ORD — отображение Django ORM на таблицы*
 
-**SQL-файл:** [docs/sql/schema.sql](../sql/schema.sql)
+**SQL-файл:** [docs/sql/schema.sql](https://github.com/ZAFSNB/knigamag/blob/production/docs/sql/schema.sql)
 
 ## Основные таблицы
 

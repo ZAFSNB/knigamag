@@ -10,17 +10,20 @@
 
 ## Разделы
 
-1. [Функциональные требования](Functional-Requirements.md)
-2. [Диаграмма файлов приложения](Application-Files.md)
-3. [Дополнительная спецификация](Additional-Specification.md)
-4. [Схема базы данных](Database-Schema.md)
-5. [API проекта](Project-API.md)
-6. [Презентация проекта](Project-Presentation.md)
+1. [Функциональные требования](https://github.com/ZAFSNB/knigamag/wiki/Functional-Requirements)
+2. [Диаграмма файлов приложения](https://github.com/ZAFSNB/knigamag/wiki/Application-Files)
+3. [Дополнительная спецификация](https://github.com/ZAFSNB/knigamag/wiki/Additional-Specification)
+4. [Схема базы данных](https://github.com/ZAFSNB/knigamag/wiki/Database-Schema)
+5. [API проекта](https://github.com/ZAFSNB/knigamag/wiki/Project-API)
+6. [Презентация проекта](https://github.com/ZAFSNB/knigamag/wiki/Project-Presentation)
 
 ## Дополнительные материалы
 
-- [Техническое задание](../TZ.md) и [диаграммы](../diagrams/)
-- [План работ по бэкенду](../plan/backend_plan.md), [тикеты](../plan/issues.md),
-  [доска GitHub Projects](../plan/projects_board.md),
-  [правила работы с ветками](../plan/branching.md)
-- [Итоговый отчёт](../plan/final_report.md)
+- [Техническое задание](https://github.com/ZAFSNB/knigamag/blob/production/docs/TZ.md) и
+  [диаграммы](https://github.com/ZAFSNB/knigamag/tree/production/docs/diagrams)
+- [План работ по бэкенду](https://github.com/ZAFSNB/knigamag/blob/production/docs/plan/backend_plan.md),
+  [тикеты](https://github.com/ZAFSNB/knigamag/blob/production/docs/plan/issues.md),
+  [доска GitHub Projects](https://github.com/ZAFSNB/knigamag/blob/production/docs/plan/projects_board.md),
+  [правила работы с ветками](https://github.com/ZAFSNB/knigamag/blob/production/docs/plan/branching.md)
+- [Итоговый отчёт](https://github.com/ZAFSNB/knigamag/blob/production/docs/plan/final_report.md)
+- [Сайт проекта на GitHub Pages](https://zafsnb.github.io/knigamag/)

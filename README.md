@@ -53,6 +53,18 @@ RSS-лента новинок и полнотекстовый поиск Postgre
 5. Для PostgreSQL задать `POSTGRES_HOST` и остальные переменные из `.env`;
    миграция `catalog.0002_pg_trgm` включит расширение `pg_trgm`.
 
+6. Демонстрационный администратор создан в базе контейнера (для показа
+   проекта): **логин `admin`, пароль `KnigaMag2026`**. Войти можно на
+   `http://127.0.0.1:8000/admin/`; там доступны книги, авторы, тематики,
+   заказы и смена статуса заказа с письмом покупателю. Учётная запись хранится
+   в volume `pgdata`, а не в коде: если том пересоздан, создайте её заново:
+
+   ```bash
+   docker compose exec web python manage.py shell -c \
+     "from django.contrib.auth import get_user_model; \
+      get_user_model().objects.create_superuser('admin', 'admin@knigamag.by', 'KnigaMag2026')"
+   ```
+
 Приложение доступно по адресу `http://127.0.0.1:8000/`, административный сайт —
 `/admin/`, карта сайта — `/sitemap.xml`, лента — `/feed/`.
 

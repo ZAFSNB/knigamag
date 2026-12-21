@@ -5,7 +5,7 @@
 
 ## Диаграмма Use case
 
-![Use case](../diagrams/02_use_case.png)
+![Use case](https://raw.githubusercontent.com/ZAFSNB/knigamag/production/docs/diagrams/02_use_case.png)
 
 ## Текстовые сценарии
 

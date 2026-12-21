@@ -1,6 +1,9 @@
 # Презентация проекта
 
-**Ссылка:** [Презентация проекта «КнигаМаг»](../presentation/Презентация_проекта.md)
+**Ссылка:** [Презентация проекта «КнигаМаг»](https://github.com/ZAFSNB/knigamag/blob/production/docs/presentation/Презентация_проекта.md)
+
+Демонстрационная версия на GitHub Pages:
+[Презентация проекта](https://zafsnb.github.io/knigamag/site/project-presentation.html).
 
 В презентации отражены: распределение задач в команде, требования к
 приложению (ФТ/НФТ, User Stories), схема базы данных (ERD/ORD), организация

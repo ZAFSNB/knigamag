@@ -39,7 +39,7 @@ knigamag/
 └── scripts/                  # push_to_github.sh, setup_project_board.py, push_wiki.sh
 ```
 
-![Диаграмма компонентов](../diagrams/06_component.png)
+![Диаграмма компонентов](https://raw.githubusercontent.com/ZAFSNB/knigamag/production/docs/diagrams/06_component.png)
 
 ## Описание
 
@@ -50,4 +50,7 @@ knigamag/
 `cart_*` в базе нет; заказ фиксируется в `orders_order` / `orders_orderitem`.
 Шаблоны наследуют `base.html` и используют style guide ЛР 5 (цветовые токены,
 типографика, цели касания 44 × 44 pt, alt-текст обложек — P7).
-Диаграмма развёртывания: [07_deployment.png](../diagrams/07_deployment.png).
+Диаграмма развёртывания:
+[07_deployment.png](https://github.com/ZAFSNB/knigamag/blob/production/docs/diagrams/07_deployment.png)
+(открыть изображение:
+[raw](https://raw.githubusercontent.com/ZAFSNB/knigamag/production/docs/diagrams/07_deployment.png)).
