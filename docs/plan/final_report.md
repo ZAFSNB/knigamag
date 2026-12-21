@@ -36,7 +36,7 @@
 | `python manage.py check` | System check identified no issues |
 | `python manage.py makemigrations --check --dry-run` | No changes detected (включая `orders.0001_initial`) |
 | `python manage.py migrate` | Применены `catalog.0001/0002` и `orders.0001_initial` |
-| `python manage.py loaddata books` | 10 объектов фикстуры загружены |
+| `python manage.py loaddata books` | 80 объектов фикстуры: 14 книг (12 в наличии), 9 авторов, 5 издательств, 5 тематик, 17 тегов |
 | ORM и шаблонные теги | `Book.published`, `get_absolute_url`, `markdown` фильтр, `cart_item_count` работают |
 | Критерии ЛР 6 | P3, P4, P5, P7 реализованы в шаблонах, формах и поиске; P2 — автозаполнение полей формы заказа; P1 — ограничение следующей итерации |
 
@@ -115,7 +115,10 @@ issues, Project и вариант `To check` не дублируются.
 |---|---|
 | `docker compose ps` | `db` — `healthy` (postgres:16), `web` — `Up`, порт 8000 |
 | Миграции | Применены все, включая `catalog.0002_pg_trgm`; расширение `pg_trgm` активно |
-| Фикстура | `Installed 10 object(s)`; в базе 4 книги, из них 2 со статусом `AV` |
+| Фикстура | `Installed 80 object(s)`: 14 книг, из них 12 со статусом `AV` и остатком > 0; 9 авторов, 5 издательств, 5 тематик, 17 тегов, 30 связей `taggit.taggeditem` |
+| Пагинация каталога | `/` — 9 карточек, `/?page=2` — 3 (при `PAGINATION_DEFAULT = 9`) |
+| Фильтры и теги | `/?topic=design` — 3 книги; `/tag/ux/` — 2; блок похожих книг на карточке — 2–3 книги |
+| Полнотекстовый поиск | `query=Python` — 1, `query=интерфейсов` — 2, `query=Питер` — 2 |
 | `GET /` | 200, «Каталог книг» |
 | `GET /2026/01/15/django-5-by-example/` | 200, ЧПУ-адрес книги |
 | `GET /search/?query=Django` | 200, найдена «Django 5 By Example» (PostgreSQL FTS) |
@@ -146,7 +149,7 @@ issues, Project и вариант `To check` не дублируются.
 | Очистка корзины | «Корзина (0)», «Корзина пуста» |
 | Смена статуса в admin | `status=PR` («В обработке»), письмо «Статус заказа №1 изменён на «В обработке».» в консоли (console.EmailBackend в DEBUG) |
 | `manage.py check` / `makemigrations --check --dry-run` | 0 issues / No changes detected |
-| `loaddata books` | Installed 10 object(s) from 1 fixture(s) |
+| `loaddata books` | Installed 80 object(s) from 1 fixture(s) |
 | `docker compose up -d --build` | `db` healthy, `web` Up; `/`, `/cart/`, `/order/created/`, `/admin/login/` — 200 |
 
 Документация синхронизирована: `docs/TZ.md`, `README.md`, 7 страниц wiki,

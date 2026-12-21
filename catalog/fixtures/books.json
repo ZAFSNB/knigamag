@@ -18,6 +18,69 @@
     }
   },
   {
+    "model": "catalog.author",
+    "pk": 3,
+    "fields": {
+      "first_name": "Елена",
+      "last_name": "Соколова",
+      "bio": "Автор книг по Python и анализу данных"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "pk": 4,
+    "fields": {
+      "first_name": "Дмитрий",
+      "last_name": "Ковалёв",
+      "bio": "Специалист по PostgreSQL и DevOps"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "pk": 5,
+    "fields": {
+      "first_name": "Ольга",
+      "last_name": "Радченко",
+      "bio": "Исследователь HCI, автор пособий по UX"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "pk": 6,
+    "fields": {
+      "first_name": "Павел",
+      "last_name": "Мороз",
+      "bio": "Поэт, переводчик"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "pk": 7,
+    "fields": {
+      "first_name": "Ирина",
+      "last_name": "Лебедева",
+      "bio": "Эксперт по книжному маркетингу"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "pk": 8,
+    "fields": {
+      "first_name": "Сергей",
+      "last_name": "Волков",
+      "bio": "Руководитель IT-проектов"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "pk": 9,
+    "fields": {
+      "first_name": "Алина",
+      "last_name": "Жук",
+      "bio": "Детская писательница"
+    }
+  },
+  {
     "model": "catalog.publisher",
     "pk": 1,
     "fields": {
@@ -36,6 +99,33 @@
     }
   },
   {
+    "model": "catalog.publisher",
+    "pk": 3,
+    "fields": {
+      "name": "O'Reilly Media",
+      "address": "Sebastopol",
+      "contacts": "info@oreilly.com"
+    }
+  },
+  {
+    "model": "catalog.publisher",
+    "pk": 4,
+    "fields": {
+      "name": "Питер",
+      "address": "Санкт-Петербург",
+      "contacts": "info@piter.com"
+    }
+  },
+  {
+    "model": "catalog.publisher",
+    "pk": 5,
+    "fields": {
+      "name": "Книжный дом",
+      "address": "Минск",
+      "contacts": "info@knigamag.by"
+    }
+  },
+  {
     "model": "catalog.topic",
     "pk": 1,
     "fields": {
@@ -49,6 +139,166 @@
     "fields": {
       "name": "Художественная литература",
       "slug": "fiction"
+    }
+  },
+  {
+    "model": "catalog.topic",
+    "pk": 3,
+    "fields": {
+      "name": "Дизайн и интерфейсы",
+      "slug": "design"
+    }
+  },
+  {
+    "model": "catalog.topic",
+    "pk": 4,
+    "fields": {
+      "name": "Бизнес и управление",
+      "slug": "business"
+    }
+  },
+  {
+    "model": "catalog.topic",
+    "pk": 5,
+    "fields": {
+      "name": "Детская литература",
+      "slug": "kids"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 1,
+    "fields": {
+      "name": "django",
+      "slug": "django"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 2,
+    "fields": {
+      "name": "python",
+      "slug": "python"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 3,
+    "fields": {
+      "name": "postgresql",
+      "slug": "postgresql"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 4,
+    "fields": {
+      "name": "базы данных",
+      "slug": "bazy-dannyh"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 5,
+    "fields": {
+      "name": "аналитика",
+      "slug": "analitika"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 6,
+    "fields": {
+      "name": "UX",
+      "slug": "ux"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 7,
+    "fields": {
+      "name": "юзабилити",
+      "slug": "yuzabiliti"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 8,
+    "fields": {
+      "name": "проектирование",
+      "slug": "proektirovanie"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 9,
+    "fields": {
+      "name": "GOMS",
+      "slug": "goms"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 10,
+    "fields": {
+      "name": "проза",
+      "slug": "proza"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 11,
+    "fields": {
+      "name": "белорусская литература",
+      "slug": "belorusskaya-literatura"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 12,
+    "fields": {
+      "name": "поэзия",
+      "slug": "poeziya"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 13,
+    "fields": {
+      "name": "маркетинг",
+      "slug": "marketing"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 14,
+    "fields": {
+      "name": "управление",
+      "slug": "upravlenie"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 15,
+    "fields": {
+      "name": "проекты",
+      "slug": "proekty"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 16,
+    "fields": {
+      "name": "детям",
+      "slug": "detyam"
+    }
+  },
+  {
+    "model": "taggit.tag",
+    "pk": 17,
+    "fields": {
+      "name": "новинки",
+      "slug": "novinki"
     }
   },
   {
@@ -79,7 +329,7 @@
       "author": 2,
       "publisher": 2,
       "topic": 2,
-      "description": "Сборник рассказов.",
+      "description": "Сборник рассказов современных авторов.",
       "price": "24.50",
       "stock": 5,
       "rating": "4.30",
@@ -125,6 +375,556 @@
       "publish": "2026-04-01T10:00:00Z",
       "created": "2026-04-01T10:00:00Z",
       "updated": "2026-04-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 5,
+    "fields": {
+      "title": "Python для анализа данных",
+      "slug": "python-dlya-analiza-dannyh",
+      "author": 3,
+      "publisher": 3,
+      "topic": 1,
+      "description": "Обработка данных, **pandas** и визуализация.",
+      "price": "54.00",
+      "stock": 7,
+      "rating": "4.60",
+      "status": "AV",
+      "publish": "2026-05-12T10:00:00Z",
+      "created": "2026-05-12T10:00:00Z",
+      "updated": "2026-05-12T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 6,
+    "fields": {
+      "title": "PostgreSQL: администрирование и оптимизация",
+      "slug": "postgresql-administrirovanie",
+      "author": 4,
+      "publisher": 1,
+      "topic": 1,
+      "description": "Индексы, планы запросов и резервное копирование.",
+      "price": "47.50",
+      "stock": 6,
+      "rating": "4.40",
+      "status": "AV",
+      "publish": "2026-05-28T10:00:00Z",
+      "created": "2026-05-28T10:00:00Z",
+      "updated": "2026-05-28T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 7,
+    "fields": {
+      "title": "Человеко-машинное взаимодействие",
+      "slug": "cheloveko-mashinnoe-vzaimodejstvie",
+      "author": 5,
+      "publisher": 5,
+      "topic": 3,
+      "description": "Основы HCI, модели пользователя и юзабилити-тестирование.",
+      "price": "42.00",
+      "stock": 9,
+      "rating": "4.80",
+      "status": "AV",
+      "publish": "2026-06-03T10:00:00Z",
+      "created": "2026-06-03T10:00:00Z",
+      "updated": "2026-06-03T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 8,
+    "fields": {
+      "title": "Практика проектирования интерфейсов",
+      "slug": "praktika-proektirovaniya-interfejsov",
+      "author": 5,
+      "publisher": 4,
+      "topic": 3,
+      "description": "Паттерны, сетки и style guide в реальных проектах.",
+      "price": "38.90",
+      "stock": 4,
+      "rating": "4.20",
+      "status": "AV",
+      "publish": "2026-06-19T10:00:00Z",
+      "created": "2026-06-19T10:00:00Z",
+      "updated": "2026-06-19T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 9,
+    "fields": {
+      "title": "GOMS и KLM: оценка интерфейсов",
+      "slug": "goms-i-klm-ocenka-interfejsov",
+      "author": 5,
+      "publisher": 5,
+      "topic": 3,
+      "description": "Количественная оценка времени выполнения задач.",
+      "price": "33.00",
+      "stock": 3,
+      "rating": "4.00",
+      "status": "AV",
+      "publish": "2026-07-01T10:00:00Z",
+      "created": "2026-07-01T10:00:00Z",
+      "updated": "2026-07-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 10,
+    "fields": {
+      "title": "Минские истории",
+      "slug": "minskie-istorii",
+      "author": 2,
+      "publisher": 2,
+      "topic": 2,
+      "description": "Городские зарисовки и короткая проза.",
+      "price": "22.00",
+      "stock": 10,
+      "rating": "4.50",
+      "status": "AV",
+      "publish": "2026-07-14T10:00:00Z",
+      "created": "2026-07-14T10:00:00Z",
+      "updated": "2026-07-14T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 11,
+    "fields": {
+      "title": "Белорусская поэзия XXI века",
+      "slug": "belorusskaya-poeziya-xxi-veka",
+      "author": 6,
+      "publisher": 2,
+      "topic": 2,
+      "description": "Антология современных поэтов.",
+      "price": "19.90",
+      "stock": 6,
+      "rating": "4.30",
+      "status": "AV",
+      "publish": "2026-07-30T10:00:00Z",
+      "created": "2026-07-30T10:00:00Z",
+      "updated": "2026-07-30T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 12,
+    "fields": {
+      "title": "Книжный маркетинг: от витрины к читателю",
+      "slug": "knizhnyj-marketing",
+      "author": 7,
+      "publisher": 5,
+      "topic": 4,
+      "description": "Ассортимент, витрина и работа с аудиторией магазина.",
+      "price": "29.00",
+      "stock": 5,
+      "rating": "4.10",
+      "status": "AV",
+      "publish": "2026-08-05T10:00:00Z",
+      "created": "2026-08-05T10:00:00Z",
+      "updated": "2026-08-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 13,
+    "fields": {
+      "title": "Управление IT-проектами",
+      "slug": "upravlenie-it-proektami",
+      "author": 8,
+      "publisher": 4,
+      "topic": 4,
+      "description": "Планирование, риски и командная работа.",
+      "price": "44.00",
+      "stock": 7,
+      "rating": "4.60",
+      "status": "AV",
+      "publish": "2026-08-21T10:00:00Z",
+      "created": "2026-08-21T10:00:00Z",
+      "updated": "2026-08-21T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 14,
+    "fields": {
+      "title": "Сказки о роботах",
+      "slug": "skazki-o-robotah",
+      "author": 9,
+      "publisher": 5,
+      "topic": 5,
+      "description": "Истории для детей о дружбе и технике.",
+      "price": "18.50",
+      "stock": 11,
+      "rating": "4.70",
+      "status": "AV",
+      "publish": "2026-09-02T10:00:00Z",
+      "created": "2026-09-02T10:00:00Z",
+      "updated": "2026-09-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 1,
+    "fields": {
+      "tag": 1,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 1
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 2,
+    "fields": {
+      "tag": 2,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 1
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 3,
+    "fields": {
+      "tag": 10,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 2
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 4,
+    "fields": {
+      "tag": 11,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 2
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 5,
+    "fields": {
+      "tag": 8,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 3
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 6,
+    "fields": {
+      "tag": 6,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 3
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 7,
+    "fields": {
+      "tag": 1,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 4
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 8,
+    "fields": {
+      "tag": 17,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 4
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 9,
+    "fields": {
+      "tag": 2,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 5
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 10,
+    "fields": {
+      "tag": 5,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 5
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 11,
+    "fields": {
+      "tag": 3,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 6
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 12,
+    "fields": {
+      "tag": 4,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 6
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 13,
+    "fields": {
+      "tag": 6,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 7
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 14,
+    "fields": {
+      "tag": 7,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 7
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 15,
+    "fields": {
+      "tag": 8,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 7
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 16,
+    "fields": {
+      "tag": 6,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 8
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 17,
+    "fields": {
+      "tag": 7,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 8
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 18,
+    "fields": {
+      "tag": 8,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 8
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 19,
+    "fields": {
+      "tag": 9,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 9
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 20,
+    "fields": {
+      "tag": 7,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 9
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 21,
+    "fields": {
+      "tag": 10,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 10
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 22,
+    "fields": {
+      "tag": 11,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 10
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 23,
+    "fields": {
+      "tag": 12,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 11
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 24,
+    "fields": {
+      "tag": 11,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 11
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 25,
+    "fields": {
+      "tag": 13,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 12
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 26,
+    "fields": {
+      "tag": 17,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 12
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 27,
+    "fields": {
+      "tag": 14,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 13
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 28,
+    "fields": {
+      "tag": 15,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 13
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 29,
+    "fields": {
+      "tag": 16,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 14
+    }
+  },
+  {
+    "model": "taggit.taggeditem",
+    "pk": 30,
+    "fields": {
+      "tag": 17,
+      "content_type": [
+        "catalog",
+        "book"
+      ],
+      "object_id": 14
     }
   }
 ]
