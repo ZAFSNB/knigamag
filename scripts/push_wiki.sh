@@ -11,17 +11,21 @@ OWNER=$(echo "$REMOTE" | sed -E 's#.*github\.com[:/]([^/]+)/.*#\1#')
 REPO=$(basename "$REMOTE" .git)
 echo "Wiki: https://github.com/$OWNER/$REPO/wiki"
 
-W=$(mktemp -d)
+# ВАЖНО: клонировать ВНУТРИ проекта, а не в /tmp. В этом окружении Windows
+# git.exe и Git Bash по-разному видят /tmp: `cd /tmp/...` ломает git, а
+# cp в /tmp не виден git.exe. Относительный каталог в рабочем дереве виден обоим.
+W=".wiki_publish_tmp"
+rm -rf "$W"
 git clone -q "https://github.com/$OWNER/$REPO.wiki.git" "$W"
 cp docs/wiki/{Home,Functional-Requirements,Application-Files,Additional-Specification,Database-Schema,Project-API,Project-Presentation}.md "$W"/
-cd "$W"
-git add -A
+git -C "$W" add -A
 MSG=${1:-"docs: publish seven wiki pages"}
-if git diff --cached --quiet; then
+if git -C "$W" diff --cached --quiet; then
   echo "Страницы уже актуальны"
 else
-  git -c user.name="Zhao Aofei" -c user.email="$OWNER@users.noreply.github.com" \
+  git -C "$W" -c user.name="Zhao Aofei" -c user.email="$OWNER@users.noreply.github.com" \
     commit -q -m "$MSG"
-  git push
+  git -C "$W" push
 fi
+rm -rf "$W"
 echo "Готово: 7 страниц wiki"

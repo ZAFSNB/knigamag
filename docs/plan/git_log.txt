@@ -1,3 +1,4 @@
+fix(scripts): make wiki publish use in-repo temp dir (#12)
 fix(catalog): add HTML new-arrivals page and fix Novinki nav (#9)
 fix(admin): show demo credentials on login page (#14)
 fix(wiki): use absolute links and document demo admin (#14)
