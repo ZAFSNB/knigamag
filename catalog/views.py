@@ -70,6 +70,19 @@ class BookListView(ListView):
         return ctx
 
 
+class NewBooksView(BookListView):
+    """ЛР3 ФТ-6/ФТ-7: HTML-страница новинок — аналог RSS-ленты, но с ЧПУ и пагинацией."""
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        return qs.order_by("-publish")
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["page_title"] = "Новинки"
+        return ctx
+
+
 class BookDetailView(DetailView):
     model = Book
     context_object_name = "book"

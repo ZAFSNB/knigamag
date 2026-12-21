@@ -123,6 +123,7 @@ issues, Project и вариант `To check` не дублируются.
 | Фильтры и теги | `/?topic=design` — 3 книги; `/tag/ux/` — 2; блок похожих книг на карточке — 2–3 книги |
 | Полнотекстовый поиск | `query=Python` — 1, `query=интерфейсов` — 2, `query=Питер` — 2 |
 | `GET /` | 200, «Каталог книг» |
+| `GET /new/` | 200, «Новинки» — HTML-страница книг по `-publish` (навигация больше не ведёт на XML) |
 | `GET /2026/01/15/django-5-by-example/` | 200, ЧПУ-адрес книги |
 | `GET /search/?query=Django` | 200, найдена «Django 5 By Example» (PostgreSQL FTS) |
 | `GET /sitemap.xml` | 200 |

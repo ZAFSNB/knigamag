@@ -17,13 +17,15 @@
 основа следующей итерации.</p>
 <table><tr><th>Метод</th><th>Маршрут</th><th>Описание</th></tr>
 <tr><td>GET</td><td>/</td><td>Каталог с фильтрами, сортировкой, пагинацией</td></tr>
+<tr><td>GET</td><td>/new/</td><td>Новинки: книги по -publish (HTML-страница)</td></tr>
 <tr><td>GET</td><td>/tag/&lt;slug&gt;/</td><td>Книги с тегом</td></tr>
 <tr><td>GET</td><td>/&lt;year&gt;/&lt;month&gt;/&lt;day&gt;/&lt;slug&gt;/</td><td>Карточка книги</td></tr>
 <tr><td>POST</td><td>/&lt;id&gt;/review/</td><td>Создание отзыва</td></tr>
 <tr><td>GET, POST</td><td>/&lt;id&gt;/recommend/</td><td>Рекомендация книги по e-mail</td></tr>
 <tr><td>POST</td><td>/subscribe/</td><td>«Сообщить о поступлении»</td></tr>
 <tr><td>GET</td><td>/search/?query=...</td><td>Полнотекстовый поиск</td></tr>
-<tr><td>GET</td><td>/sitemap.xml, /feed/</td><td>Sitemap и RSS-лента</td></tr>
+<tr><td>GET</td><td>/sitemap.xml</td><td>Карта сайта (XML)</td></tr>
+<tr><td>GET</td><td>/feed/</td><td>RSS-лента новинок (XML, ссылка в сайдбаре)</td></tr>
 <tr><td>POST</td><td>/cart/add/&lt;id&gt;/, /cart/remove/&lt;id&gt;/</td><td>Добавление и удаление книги из корзины (ФТ-3)</td></tr>
 <tr><td>GET</td><td>/cart/</td><td>Просмотр корзины и итоговой суммы</td></tr>
 <tr><td>GET, POST</td><td>/order/create/</td><td>Оформление заказа без регистрации (US-3, ФТ-5)</td></tr>
