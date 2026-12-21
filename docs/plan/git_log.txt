@@ -1,3 +1,4 @@
+docs: record second iteration in final report (#15)
 chore: make wiki publish script path-safe (#12)
 feat(orders): add cart and guest checkout for LR 1-6 (#16)
 fix: add Pillow to requirements for ImageField (#3)

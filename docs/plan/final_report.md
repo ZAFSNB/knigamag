@@ -82,6 +82,7 @@
 | `docs: add wiki publishing script (#12)` | scripts/push_wiki.sh: публикация 7 страниц wiki после создания первой |
 | `fix: use updateProjectV2Field for project board (#13)` | scripts/setup_project_board.py: корректная мутация, 4 колонки, 15 issues в Done |
 | `fix: add Pillow to requirements for ImageField (#3)` | Docker-сборка: `ImageField` требует Pillow; `docker compose up --build` и smoke-тесты пройдены |
+| `chore: make wiki publish script path-safe (#12)` | `push_wiki.sh` работает с не-ASCII путями (отказ от `git -C`), сообщение коммита передаётся аргументом |
 | `feat(orders): add cart and guest checkout for LR 1-6 (#16)` | Приложение `orders`: корзина на сессиях, заказ без регистрации, статусы, уведомления, миграция, интеграция в сайт и Docker; синхронизация ТЗ, README, wiki, Pages и отчёта |
 
 ## 6. Ограничение
