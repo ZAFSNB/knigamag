@@ -24,8 +24,18 @@
 <tr><td>catalog_book, catalog_author, catalog_publisher, catalog_topic</td><td>Каталог</td></tr>
 <tr><td>catalog_review, catalog_subscription</td><td>Отзывы и подписки</td></tr>
 <tr><td>taggit_tag, taggit_taggeditem</td><td>Теги</td></tr>
-<tr><td>orders_order, orders_orderitem, cart_cart, cart_cartitem</td><td>Заказы и корзина</td></tr>
-<tr><td>favorites_favorite, users_user, users_role</td><td>Избранное и пользователи</td></tr></table>
+<tr><td>orders_order, orders_orderitem</td><td>Заказы (реализованы во второй итерации)</td></tr>
+<tr><td>cart_cart, cart_cartitem</td><td>Корзина (проект ЛР 3; в коде — сессия Django)</td></tr>
+<tr><td>favorites_favorite, users_user, users_role</td><td>Избранное и пользователи (следующие итерации)</td></tr></table>
+<h3>Фактическая реализация</h3>
+<p>Схема из 13 таблиц — проектное решение ЛР 3. В коде реализованы таблицы
+каталога (<code>catalog_*</code>, <code>taggit_*</code>) и заказов
+(<code>orders_order</code>, <code>orders_orderitem</code>, миграция
+<code>orders.0001_initial</code>). Корзина хранится в сессии Django
+(<code>CART_SESSION_ID</code>), поэтому таблиц <code>cart_*</code> в базе нет.
+Оформление заказа не требует регистрации, оплата имитируется, платёжные данные
+не запрашиваются; пользователи, роли и избранное относятся к следующим
+итерациям.</p>
 
 </div></main>
 <footer><div class="wrap">«КнигаМаг» — проектирование и реализация веб-приложения.

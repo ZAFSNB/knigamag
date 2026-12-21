@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<h1>Корзина</h1>
+{% if cart %}
+<table class="cart-table">
+  <thead><tr><th>Книга</th><th>Цена</th><th>Количество</th><th>Сумма</th><th></th></tr></thead>
+  <tbody>
+  {% for item in cart %}
+    <tr>
+      <td><a href="{{ item.book.get_absolute_url }}">{{ item.book.title }}</a></td>
+      <td>{{ item.price|floatformat:2 }} BYN</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.total_price|floatformat:2 }} BYN</td>
+      <td>
+        <form method="post" action="{% url 'orders:cart_remove' item.book.id %}">
+          {% csrf_token %}<button type="submit" aria-label="Удалить {{ item.book.title }}">Убрать</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+  <tfoot><tr><td colspan="3">Итого</td><td>{{ cart.get_total_price|floatformat:2 }} BYN</td><td></td></tr></tfoot>
+</table>
+<p><a class="button" href="{% url 'orders:order_create' %}">Оформить заказ</a></p>
+{% else %}
+<p>Корзина пуста. <a href="{% url 'catalog:book_list' %}">Перейти в каталог</a>.</p>
+{% endif %}
+{% endblock %}

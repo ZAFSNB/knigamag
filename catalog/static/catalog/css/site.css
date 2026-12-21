@@ -43,3 +43,16 @@ input, select, textarea { min-height: var(--tap); padding: 8px; border: 1px soli
 @media (max-width: 900px) { .book-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .book-grid { grid-template-columns: 1fr; }
        .site-header { flex-direction: column; } .quick-search { margin: 0; width: 100%; } }
+/* Вторая итерация (ЛР1–6): корзина и оформление заказа */
+.cart-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+.cart-table th, .cart-table td { padding: 12px 8px; text-align: left;
+       border-bottom: 1px solid #dbe1ec; }
+.cart-table th { background: var(--color-surface); }
+.cart-table tfoot td { font-weight: 700; border-bottom: 0; }
+.cart-table form { margin: 0; }
+.cart-table button { background: var(--color-accent); }
+.order-form { max-width: 520px; }
+.order-form p { margin: 8px 0; }
+.order-form label { display: block; font-weight: 600; }
+.order-form input, .order-form textarea, .order-form select { width: 100%; }
+.add-to-cart { margin: 12px 0; }

@@ -13,6 +13,12 @@
     {% for tg in book.tags.all %}<span class="chip">{{ tg.name }}</span>{% endfor %}
   </p>
   <p><a class="button" href="{% url 'catalog:recommend_book' book.id %}">Рекомендовать книгу</a></p>
+  {% if book.status == "AV" and book.stock > 0 %}
+  <form method="post" action="{% url 'orders:cart_add' book.id %}" class="add-to-cart">
+    {% csrf_token %}
+    <button type="submit">Добавить в корзину</button>
+  </form>
+  {% endif %}
   {% if book.status == "OS" or book.status == "PO" %}
   <form method="post" action="{% url 'catalog:subscribe' %}" class="subscribe">
     {% csrf_token %}

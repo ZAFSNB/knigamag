@@ -20,6 +20,7 @@ INSTALLED_APPS = [
     "django.contrib.postgres",       # глава 3: полнотекстовый поиск
     "taggit",                        # глава 3: django-taggit
     "catalog.apps.CatalogConfig",
+    "orders.apps.OrdersConfig",     # вторая итерация: корзина и заказы (ЛР1–6)
 ]
 SITE_ID = 1
 MIDDLEWARE = [
@@ -90,3 +91,5 @@ DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "knigamag@example.com"
 
 # ЛР5: style guide; ЛР6 P3 — цели касания не менее 44x44 pt
 PAGINATION_DEFAULT = 9
+# ЛР3 ФТ-3: идентификатор корзины в сессии
+CART_SESSION_ID = "knigamag_cart"

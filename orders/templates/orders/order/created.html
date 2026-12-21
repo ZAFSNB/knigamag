@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Заказ оформлен{% endblock %}
+{% block content %}
+{% if order %}
+<h1>Заказ №{{ order.id }} оформлен</h1>
+<p>{{ order.first_name }} {{ order.last_name }}, спасибо за заказ.
+   Уведомление отправлено на {{ order.email }} (ЛР3 ФТ-11).</p>
+<ul>
+  <li>Статус: {{ order.get_status_display }}</li>
+  <li>Сумма: {{ order.get_total_cost }} BYN</li>
+  <li>Адрес доставки: {{ order.address }}, {{ order.city }}</li>
+</ul>
+<p>Менеджер обработает заказ и изменит его статус в административном сайте
+   (US-5, ФТ-8); при каждом изменении статуса покупателю отправляется письмо.</p>
+{% else %}
+<h1>Заказ не найден</h1>
+{% endif %}
+<p><a href="{% url 'catalog:book_list' %}">Вернуться в каталог</a></p>
+{% endblock %}

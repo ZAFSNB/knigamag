@@ -23,7 +23,11 @@
 <tr><td>GET, POST</td><td>/&lt;id&gt;/recommend/</td><td>Рекомендация книги по e-mail</td></tr>
 <tr><td>POST</td><td>/subscribe/</td><td>«Сообщить о поступлении»</td></tr>
 <tr><td>GET</td><td>/search/?query=...</td><td>Полнотекстовый поиск</td></tr>
-<tr><td>GET</td><td>/sitemap.xml, /feed/</td><td>Sitemap и RSS-лента</td></tr></table>
+<tr><td>GET</td><td>/sitemap.xml, /feed/</td><td>Sitemap и RSS-лента</td></tr>
+<tr><td>POST</td><td>/cart/add/&lt;id&gt;/, /cart/remove/&lt;id&gt;/</td><td>Добавление и удаление книги из корзины (ФТ-3)</td></tr>
+<tr><td>GET</td><td>/cart/</td><td>Просмотр корзины и итоговой суммы</td></tr>
+<tr><td>GET, POST</td><td>/order/create/</td><td>Оформление заказа без регистрации (US-3, ФТ-5)</td></tr>
+<tr><td>GET</td><td>/order/created/</td><td>Подтверждение заказа и его номер</td></tr></table>
 <h3>Ошибочные ответы</h3>
 <p>404 — книга не найдена; 200 с первой/последней страницей — ошибка
 пагинации; 200 с ошибками формы — невалидный отзыв; подсказка

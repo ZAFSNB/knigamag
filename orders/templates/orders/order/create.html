@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Оформление заказа{% endblock %}
+{% block content %}
+<h1>Оформление заказа</h1>
+<p class="hint">Покупка без регистрации: укажите только контактные данные и адрес
+  (ЛР3 US-3, ФТ-5). Оплата имитируется без платёжного шлюза — платёжные данные
+  не запрашиваются (НФТ-3).</p>
+<h2>Состав заказа</h2>
+<ul>
+  {% for item in cart %}
+  <li>{{ item.book.title }} × {{ item.quantity }} — {{ item.total_price|floatformat:2 }} BYN</li>
+  {% endfor %}
+</ul>
+<p><strong>Итого: {{ cart.get_total_price|floatformat:2 }} BYN</strong></p>
+<form method="post" class="order-form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Подтвердить заказ</button>
+</form>
+{% endblock %}
