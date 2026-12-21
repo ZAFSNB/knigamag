@@ -80,10 +80,12 @@
 | `docs: set repository owner in README (#11)` | Создан запуском push_to_github.sh: `<owner>` → ZAFSNB |
 | `chore: make publish script idempotent (#13)` | Повторный запуск не дублирует issues, git_log.txt выровнен с историей |
 | `docs: add wiki publishing script (#12)` | scripts/push_wiki.sh: публикация 7 страниц wiki после создания первой |
-| `fix: use updateProjectV2Field for project board (#13)` | scripts/setup_project_board.py: корректная мутация, 4 колонки, 15 issues в Done |
+| `fix: use updateProjectV2Field for project board (#13)` | scripts/setup_project_board.py: корректная мутация, 4 колонки, 15 issues в Done (позже добавлен #16) |
 | `fix: add Pillow to requirements for ImageField (#3)` | Docker-сборка: `ImageField` требует Pillow; `docker compose up --build` и smoke-тесты пройдены |
 | `chore: make wiki publish script path-safe (#12)` | `push_wiki.sh` работает с не-ASCII путями (отказ от `git -C`), сообщение коммита передаётся аргументом |
 | `feat(orders): add cart and guest checkout for LR 1-6 (#16)` | Приложение `orders`: корзина на сессиях, заказ без регистрации, статусы, уведомления, миграция, интеграция в сайт и Docker; синхронизация ТЗ, README, wiki, Pages и отчёта |
+| `docs: record second iteration in final report (#15)` | Итоговый отчёт дополнен §8 и строками коммитов второй итерации |
+| `feat(catalog): extend demo fixture to 12 available books (#16)` | Фикстура расширена до 80 объектов: 14 книг (12 `AV`), 9 авторов, 5 издательств, 5 тематик, 17 тегов, 30 связей; заработали пагинация, фильтры, теги, похожие книги и поиск |
 
 ## 6. Ограничение
 
